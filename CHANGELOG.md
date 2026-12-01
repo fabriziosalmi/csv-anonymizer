@@ -6,6 +6,7 @@ All notable changes to the CSV Anonymizer project will be documented in this fil
 
 ### Fixed
 
+- **A valid IBAN came out unchanged when its column had a recognised name.** The value was checked only when the header matched no rule, so under `value`, `data`, `amount`, `importo`, `date` or `latitude` Mild and Moderate returned it as it was, and under `address` even Aggressive could. The value is now checked first, at every preset. An IBAN inside a longer text is still not detected.
 - **Header type detection matched substrings, so columns were typed wrongly and silently.** `provider`, `video_title`, `width` and `residence` all contain "id" and were typed as identifiers; `candidate` contains "date"; `plate_number` contains "lat" and was typed as a latitude, which sent its non-numeric values to a coordinate fuzzer that returns the input **unchanged**. Headers are now split into words and matched on whole words, with the common Italian, Spanish, French and German terms alongside the English ones.
 - **National identifiers, bank and card numbers were treated as generic text.** `codice_fiscale`, `iban`, `ssn`, `partita_iva` and `credit_card` matched no rule and were fuzzed as strings, so the output was a recognisable variant of the original: with the Mild preset a card number came back with a single digit changed.
 - **The "Moderate" preset redacted nothing**, which made it weaker than "Mild" despite its name and position. The three presets are now a ladder, each redacting everything the one below it redacts.

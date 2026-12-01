@@ -169,10 +169,10 @@ function detectTypeFromHeader(header) {
 
 /**
  * Validates an IBAN with the ISO 13616 mod-97 check. Used to catch account
- * numbers sitting under an uninformative header such as "col4". The check
- * digits make false positives essentially impossible, which is why this is the
- * only value-based sensitive detection here: a Luhn check on a bare number
- * would redact one numeric order id in ten.
+ * numbers whatever the header of their column says. Only a string with the
+ * shape of an IBAN can pass, and about one in a hundred of those does by chance,
+ * which is why this is the only value-based sensitive detection here: a Luhn
+ * check on a bare number would redact one numeric order id in ten.
  * @param {string} value
  * @returns {boolean}
  */
@@ -763,11 +763,15 @@ if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded
     function detectDataType(value, headerLower) {
         if (!value) return 'string'; // Empty values carry nothing to protect
 
+        // Before the header: a column called "value" or "data" is typed as a
+        // currency or a date, and the fuzzers for those return what they cannot
+        // parse unchanged. An IBAN is sensitive whatever its column is called.
+        if (isIBAN(value)) return 'sensitive_id';
+
         const headerType = detectTypeFromHeader(headerLower);
         if (headerType) return headerType;
 
         // Pattern-based checks, used when the header says nothing useful.
-        if (isIBAN(value)) return 'sensitive_id';
         if (isEmail(value)) return 'email';
         if (isYoutubeURL(value)) return 'youtube_url';
         if (isURL(value)) return 'url';

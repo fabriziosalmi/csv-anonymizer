@@ -43,7 +43,7 @@ Recognised categories, in the order they are tried:
 | Currency | `price`, `amount`, `total`, `importo`, `prezzo` | Perturbed numerically |
 | String | anything else | Redacted or fuzzed, per preset |
 
-Common Italian, Spanish, French and German header words are recognised alongside the English ones. A value that is a **valid IBAN** (verified with the ISO 13616 mod-97 check) is treated as a sensitive identifier even when the header gives no clue.
+Common Italian, Spanish, French and German header words are recognised alongside the English ones. A value that is a **valid IBAN** (verified with the ISO 13616 mod-97 check) is treated as a sensitive identifier whatever the header says. The whole cell has to be the IBAN: one written inside a longer text is not detected.
 
 If a column of yours is typed wrongly, rename the header to include one of the words above, or use the Advanced panel to redact the whole class it landed in.
 
