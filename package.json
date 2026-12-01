@@ -6,7 +6,7 @@
   "scripts": {
     "serve": "npx http-server -p 8080 -c-1",
     "start": "npm run serve",
-    "test": "node test/detect-data-type.test.js"
+    "test": "node test/detect-data-type.test.js && node test/iban-value.test.js"
   },
   "keywords": [
     "csv",
