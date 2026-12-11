@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+type: software
+message: "If you use csv-anonymizer in research, benchmarks, or production documentation, please cite it as below."
+title: "csv-anonymizer"
+abstract: "CSV fuzzer/anonymizer"
+authors:
+  - family-names: "Salmi"
+    given-names: "Fabrizio"
+    alias: "fabriziosalmi"
+repository-code: "https://github.com/fabriziosalmi/csv-anonymizer"
+url: "https://github.com/fabriziosalmi/csv-anonymizer"
+license: "AGPL-3.0"
+version: "1.1.1"
+date-released: "2026-09-04"
+keywords:
+  - "anonymizer"
+  - "csv"
+  - "csv-export"
+  - "data-anonymization"
+  - "fuzzer"
+  - "javascript"
+  - "open-source"
